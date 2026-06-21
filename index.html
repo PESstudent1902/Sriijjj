@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOOM-ANTIC: Srijita's Date</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Retro Pixel look and Doom theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- CRT Screen Scanlines Effect -->
+        <div class="crt-overlay"></div>
+        
+        <!-- Game Canvas for Raycasting -->
+        <canvas id="gameCanvas" width="640" height="400"></canvas>
+
+        <!-- Floating device toggle button during gameplay -->
+        <button id="game-device-toggle-btn">&#x1F5A5;&#xFE0F; PC MODE</button>
+
+        <!-- Dialogue Overlay -->
+        <div id="dialogue-box" class="hidden">
+            <div class="dialogue-portrait left" id="dialogue-vansh-portrait">
+                <div class="face-crop" id="dialogue-vansh-face"></div>
+            </div>
+            <div class="dialogue-content">
+                <div id="dialogue-speaker">VANSH</div>
+                <div id="dialogue-text">Hey there...</div>
+                <div class="dialogue-prompt">Press E or Click to continue...</div>
+            </div>
+            <div class="dialogue-portrait right" id="dialogue-srijita-portrait">
+                <div class="face-crop animate-bob" id="dialogue-srijita-face"></div>
+            </div>
+        </div>
+
+        <!-- Interactive Sprite Overlay for Bobbing Coffee/Books in Hand -->
+        <div id="hand-item-container">
+            <div id="hand-item" class="hidden"></div>
+        </div>
+
+        <!-- Classic Doom HUD (Status Bar) -->
+        <div id="hud-container">
+            <!-- Left Panel: Ammo/Sips -->
+            <div class="hud-stat-box" id="hud-ammo-box">
+                <span class="hud-label">SIPS</span>
+                <span class="hud-value" id="hud-ammo-val">0/3</span>
+            </div>
+
+            <!-- Health / Love -->
+            <div class="hud-stat-box" id="hud-health-box">
+                <span class="hud-label">LOVE</span>
+                <span class="hud-value" id="hud-health-val">100%</span>
+            </div>
+
+            <!-- Face (Vansh's Face in the Center) -->
+            <div class="hud-face-box">
+                <div class="hud-face-border">
+                    <div id="hud-face-image"></div>
+                </div>
+            </div>
+
+            <!-- Armor / Romance -->
+            <div class="hud-stat-box" id="hud-armor-box">
+                <span class="hud-label">ROMANCE</span>
+                <span class="hud-value" id="hud-armor-val">100%</span>
+            </div>
+
+            <!-- Right Panel: Books collected -->
+            <div class="hud-stat-box" id="hud-books-box">
+                <span class="hud-label">BOOKS</span>
+                <span class="hud-value" id="hud-books-val">0</span>
+            </div>
+        </div>
+
+        <!-- Intro/Start Menu Overlay -->
+        <div id="menu-overlay">
+            <div class="menu-content">
+                <h1 class="doom-title animate-glow">DOOM-ANTIC</h1>
+                <h2 class="doom-subtitle">SRIJITA'S ROMANTIC DATE</h2>
+                
+                <div class="menu-image-container">
+                    <img src="assets/couple_clipart.png" alt="Vansh and Srijita" id="menu-couple-image">
+                </div>
+
+                <div class="menu-instructions">
+                    <p>W/S to MOVE, A/D to STRAFE</p>
+                    <p>MOVE MOUSE TO LOOK AROUND</p>
+                    <p>CLICK / E to TALK and INTERACT</p>
+                </div>
+
+                <button id="start-btn" class="doom-btn">START DATE</button>
+                <button id="device-toggle-btn" class="doom-btn select-device-btn" style="margin-top: 10px; font-size: 11px;">MODE: PC (KEYBOARD/MOUSE)</button>
+            </div>
+        </div>
+
+        <!-- Ending Screen Overlay -->
+        <div id="ending-overlay" class="hidden">
+            <div class="ending-content">
+                <h1 class="ending-title animate-pulse">HAPPY ENDING</h1>
+                <div class="ending-photo-frame">
+                    <img src="assets/couple_clipart.png" alt="Forever Together" id="ending-couple-image">
+                    <div class="polaroid-caption">Srijita & Vansh &#x2764;&#xFE0F;</div>
+                </div>
+                <div class="ending-card">
+                    <p class="love-letter">"I can't imagine a better date, and I can't wait for our life together... with a duck and a cat, and a bookshelf full of books."</p>
+                    <p class="signature">- Vansh</p>
+                </div>
+                <button id="restart-btn" class="doom-btn">REPLAY DATE</button>
+            </div>
+        </div>
+
+        <!-- Real-Time Face Crop Debug Editor Overlay (Toggle with key 'p') -->
+        <div id="debug-panel" class="hidden">
+            <h3>Crop Editor (Press P to close)</h3>
+            <div class="debug-controls">
+                <div>
+                    <label>Vansh Face X: </label>
+                    <input type="range" id="crop-vx" min="0" max="310" value="85">
+                    <span id="val-vx">85px</span>
+                </div>
+                <div>
+                    <label>Vansh Face Y: </label>
+                    <input type="range" id="crop-vy" min="0" max="685" value="240">
+                    <span id="val-vy">240px</span>
+                </div>
+                <div>
+                    <label>Srijita Face X: </label>
+                    <input type="range" id="crop-sx" min="0" max="310" value="140">
+                    <span id="val-sx">140px</span>
+                </div>
+                <div>
+                    <label>Srijita Face Y: </label>
+                    <input type="range" id="crop-sy" min="0" max="685" value="240">
+                    <span id="val-sy">240px</span>
+                </div>
+                <div>
+                    <label>Crop Size: </label>
+                    <input type="range" id="crop-size" min="20" max="150" value="80">
+                    <span id="val-size">80px</span>
+                </div>
+            </div>
+            <div class="debug-preview">
+                <div class="debug-crop-item">
+                    <span>Vansh Face</span>
+                    <div class="face-crop" id="debug-vansh-preview"></div>
+                </div>
+                <div class="debug-crop-item">
+                    <span>Srijita Face</span>
+                    <div class="face-crop" id="debug-srijita-preview"></div>
+                </div>
+            </div>
+            <p style="font-size: 11px; margin-top: 10px; color: #ff5555;">Copy these values into game.js constants when aligned!</p>
+        </div>
+
+        <!-- Mobile Virtual Controls -->
+        <div id="mobile-controls" class="hidden">
+            <div id="joystick-zone">
+                <div id="joystick-base">
+                    <div id="joystick-knob"></div>
+                </div>
+            </div>
+            <button id="mobile-interact-btn">E</button>
+        </div>
+
+        <!-- Control prompt overlay (helper floating text) -->
+        <div id="interaction-prompt" class="hidden">Press [E] to interact</div>
+    </div>
+
+    <!-- WebAudio chiptune player script -->
+    <script src="game.js" charset="utf-8"></script>
+</body>
+</html>

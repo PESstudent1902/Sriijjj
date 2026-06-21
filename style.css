@@ -1,0 +1,702 @@
+/* DOOM-ANTIC Theme Styles */
+
+:root {
+    --vansh-x: -85px;
+    --vansh-y: -240px;
+    --srijita-x: -140px;
+    --srijita-y: -240px;
+    --crop-size: 80px;
+    
+    --neon-pink: #ff2d55;
+    --neon-red: #ff3b30;
+    --doom-grey: #2e2e2e;
+    --doom-red: #9e1b1b;
+    --text-gold: #ffcc00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: #0c080a;
+    font-family: 'Press Start 2P', monospace;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* CRT Screen Simulation overlay */
+.crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* Main Game Cabinet/Viewport Wrapper */
+#game-container {
+    position: relative;
+    width: 640px;
+    height: 480px; /* 400px game screen + 80px HUD */
+    border: 8px solid #4a1525;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(255, 45, 85, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.8);
+    background-color: #000000;
+    overflow: hidden;
+}
+
+/* 3D Viewport canvas */
+#gameCanvas {
+    display: block;
+    width: 640px;
+    height: 400px;
+    image-rendering: pixelated;
+}
+
+/* Dialogue Box Overlay (Doom styled, double bordered red-grey) */
+#dialogue-box {
+    position: absolute;
+    bottom: 90px; /* Stands just above the HUD */
+    left: 10px;
+    right: 10px;
+    height: 120px;
+    background: rgba(12, 8, 10, 0.95);
+    border: 4px double var(--doom-red);
+    border-radius: 2px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 5;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.8);
+}
+
+#dialogue-box.hidden {
+    display: none !important;
+}
+
+/* Portraits inside dialogue box */
+.dialogue-portrait {
+    width: var(--crop-size);
+    height: var(--crop-size);
+    flex-shrink: 0;
+}
+
+.dialogue-portrait.left {
+    border-left: 0;
+}
+
+.dialogue-portrait.right {
+    border-right: 0;
+}
+
+.face-crop {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid var(--neon-pink);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 45, 85, 0.5);
+    image-rendering: auto;
+}
+
+#dialogue-vansh-face {
+    background-image: url('assets/vansh_clipart.png');
+    border-color: #00bcd4; /* Vansh cyan theme */
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+}
+
+#dialogue-srijita-face {
+    background-image: url('assets/srijita_clipart.png');
+    border-color: var(--neon-pink); /* Srijita pink theme */
+}
+
+/* Dialogue Content styling */
+.dialogue-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #eaeaea;
+}
+
+#dialogue-speaker {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--text-gold);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+}
+
+#dialogue-text {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.dialogue-prompt {
+    font-size: 12px;
+    color: #888888;
+    text-align: right;
+    animation: pulse 1s infinite alternate;
+}
+
+/* Classic Doom HUD Bar styling */
+#hud-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 640px;
+    height: 80px;
+    background-color: var(--doom-grey);
+    border-top: 4px solid #1a1a1a;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 10px;
+    z-index: 6;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.9);
+    background-image: radial-gradient(circle, #383838 10%, transparent 11%), radial-gradient(circle, #383838 10%, transparent 11%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+}
+
+/* Individual Stat Box inside HUD */
+.hud-stat-box {
+    width: 100px;
+    height: 60px;
+    background-color: #121212;
+    border: 3px solid #444;
+    border-top-color: #222;
+    border-left-color: #222;
+    border-bottom-color: #666;
+    border-right-color: #666;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 5px #000;
+}
+
+.hud-label {
+    font-size: 8px;
+    color: var(--doom-red);
+    font-weight: bold;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.hud-value {
+    font-size: 16px;
+    color: var(--text-gold);
+    font-weight: bold;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 2px 2px #000;
+}
+
+/* Face Border & Container in HUD center */
+.hud-face-box {
+    width: 70px;
+    height: 70px;
+    background-color: #1a1515;
+    border: 3px solid var(--doom-red);
+    box-shadow: 0 0 8px rgba(158, 27, 27, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hud-face-border {
+    width: 58px;
+    height: 58px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #000000;
+    position: relative;
+}
+
+#hud-face-image {
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/vansh_clipart.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #ffffff;
+}
+
+/* Menu Overlay */
+#menu-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(12, 8, 10, 0.95);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-content {
+    width: 90%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.doom-title {
+    font-size: 32px;
+    color: var(--neon-pink);
+    text-shadow: 4px 4px #000, 0 0 15px rgba(255, 45, 85, 0.6);
+    letter-spacing: 2px;
+}
+
+.doom-subtitle {
+    font-size: 12px;
+    color: var(--text-gold);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.menu-image-container {
+    width: 180px;
+    height: 180px;
+    border: 4px solid var(--neon-pink);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 45, 85, 0.4);
+    background-color: #111;
+}
+
+#menu-couple-image {
+    width: 100%;
+    height: auto;
+    margin-top: -30px;
+}
+
+.menu-instructions {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: #cccccc;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+.doom-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    padding: 12px 24px;
+    background-color: var(--doom-red);
+    color: #ffffff;
+    border: 3px solid #ff5555;
+    box-shadow: 0 0 10px rgba(158, 27, 27, 0.5), inset 0 0 5px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.doom-btn:hover {
+    background-color: var(--neon-pink);
+    border-color: #ff8899;
+    box-shadow: 0 0 15px rgba(255, 45, 85, 0.8);
+    transform: scale(1.05);
+}
+
+.doom-btn:active {
+    transform: scale(0.95);
+}
+
+/* Ending Screen Overlay */
+#ending-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 5, 8, 0.98);
+    z-index: 25;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#ending-overlay.hidden {
+    display: none !important;
+}
+
+.ending-content {
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.ending-title {
+    font-size: 26px;
+    color: var(--neon-pink);
+    text-shadow: 3px 3px #000, 0 0 10px rgba(255, 45, 85, 0.6);
+}
+
+.ending-photo-frame {
+    background-color: #ffffff;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    transform: rotate(-3deg);
+    border-radius: 2px;
+    width: 180px;
+}
+
+#ending-couple-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 1px solid #ddd;
+}
+
+.polaroid-caption {
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    color: #333333;
+    margin-top: 10px;
+    text-shadow: none;
+    text-align: center;
+}
+
+.ending-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--neon-pink);
+    border-radius: 4px;
+    padding: 12px;
+    width: 100%;
+}
+
+.love-letter {
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    line-height: 1.4;
+    color: #eaeaea;
+}
+
+.signature {
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    color: var(--text-gold);
+    text-align: right;
+    margin-top: 8px;
+}
+
+/* Floating interaction prompt overlay */
+#interaction-prompt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid var(--text-gold);
+    padding: 8px 12px;
+    font-size: 10px;
+    color: var(--text-gold);
+    border-radius: 2px;
+    z-index: 4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    pointer-events: none;
+}
+
+/* Real-Time Face Crop Debug Editor Overlay */
+#debug-panel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.95);
+    border: 3px solid #555;
+    padding: 12px;
+    width: 280px;
+    z-index: 100;
+    font-family: monospace;
+    font-size: 12px;
+    color: #aaa;
+    border-radius: 4px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+}
+
+#debug-panel.hidden {
+    display: none !important;
+}
+
+#debug-panel h3 {
+    color: #fff;
+    margin-bottom: 10px;
+    font-size: 12px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.debug-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.debug-controls div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.debug-controls input {
+    width: 100px;
+}
+
+.debug-preview {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 12px;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+}
+
+.debug-crop-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.debug-crop-item span {
+    font-size: 10px;
+}
+
+.debug-crop-item .face-crop {
+    width: 60px;
+    height: 60px;
+}
+
+#debug-vansh-preview {
+    background-position: var(--vansh-x) var(--vansh-y);
+    border-color: #00bcd4;
+}
+
+#debug-srijita-preview {
+    background-position: var(--srijita-x) var(--srijita-y);
+    border-color: var(--neon-pink);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.animate-glow {
+    animation: text-glow 2s infinite alternate;
+}
+
+@keyframes text-glow {
+    0% {
+        text-shadow: 4px 4px #000, 0 0 10px rgba(255, 45, 85, 0.4);
+    }
+    100% {
+        text-shadow: 4px 4px #000, 0 0 25px rgba(255, 45, 85, 0.8), 0 0 10px rgba(255, 204, 0, 0.4);
+    }
+}
+
+.animate-bob {
+    animation: portrait-bob 2.5s infinite ease-in-out alternate;
+}
+
+@keyframes portrait-bob {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        transform: translateY(-5px) scale(1.02);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Mobile Virtual Controls Styling */
+#mobile-controls {
+    position: absolute;
+    bottom: 90px; /* Positioned just above the HUD */
+    left: 0;
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    pointer-events: none; /* Let canvas receive touch events otherwise */
+    z-index: 15;
+}
+
+#joystick-zone {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto; /* Active for touch */
+}
+
+#joystick-base {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+#joystick-knob {
+    width: 36px;
+    height: 36px;
+    background: var(--neon-pink);
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    transition: transform 0.05s ease;
+}
+
+#mobile-interact-btn {
+    width: 70px;
+    height: 70px;
+    background-color: var(--doom-red);
+    color: #ffffff;
+    border: 4px solid #ff5555;
+    border-radius: 50%;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6), inset 0 0 5px rgba(0,0,0,0.5);
+    pointer-events: auto; /* Active for touch */
+    cursor: pointer;
+    text-shadow: 2px 2px #000;
+}
+
+#mobile-interact-btn:active {
+    background-color: var(--neon-pink);
+    border-color: #ff8899;
+    transform: scale(0.92);
+}
+
+/* Responsive Media Queries for Mobile Screens */
+@media (max-width: 680px) {
+    body {
+        padding: 0;
+        margin: 0;
+        background-color: #000;
+    }
+
+    #game-container {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #gameCanvas {
+        width: 100% !important;
+        height: calc(100vh - 80px) !important;
+    }
+
+    #hud-container {
+        width: 100% !important;
+        position: relative !important;
+        height: 80px !important;
+    }
+
+    #dialogue-box {
+        bottom: 90px;
+        left: 5px;
+        right: 5px;
+        height: 110px;
+        gap: 8px;
+    }
+
+    .dialogue-content {
+        font-size: 16px;
+    }
+
+    .crt-overlay {
+        opacity: 0.15; /* tone down scanlines on small screens */
+    }
+
+    #debug-panel {
+        width: 95%;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+}
+
+/* Floating device toggle button styling */
+#game-device-toggle-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 6px 10px;
+    background-color: rgba(26, 26, 26, 0.9);
+    border: 2px solid var(--doom-red);
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    color: #fff;
+    cursor: pointer;
+}
+
+#game-device-toggle-btn:hover {
+    background-color: var(--neon-pink);
+    border-color: #ff8899;
+}
+
+.select-device-btn {
+    background-color: #333 !important;
+    border-color: #555 !important;
+}
+
+.select-device-btn.active {
+    background-color: var(--doom-red) !important;
+    border-color: #ff5555 !important;
+}
+
